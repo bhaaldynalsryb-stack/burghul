@@ -37,6 +37,7 @@ jobs:
           fi
           DIR=$(dirname "$SETTINGS")
           echo "Project dir: $DIR"
+          find . \( -name "CommandExecutor.kt" -o -name "VoskWakeEngine.kt" \) -exec sed -i 's/\\s/\\\\s/g; s/\\-/\\\\-/g' {} +
           cd "$DIR"
           ls -la
           if [ -f gradlew ]; then

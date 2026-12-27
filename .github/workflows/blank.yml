@@ -16,8 +16,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Unzip project
+        run: |
+          unzip -o "*.zip" -d project || true
+          find . -name gradlew
+
       - name: Build debug APK
         run: |
+          DIR=$(dirname "$(find . -name gradlew | head -1)")
+          echo "Building in: $DIR"
+          cd "$DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -25,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: '**/outputs/apk/debug/*.apk'
+          path: '**/*.apk

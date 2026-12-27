@@ -38,7 +38,9 @@ jobs:
           DIR=$(dirname "$SETTINGS")
           echo "Project dir: $DIR"
           find . \( -name "CommandExecutor.kt" -o -name "VoskWakeEngine.kt" \) -exec sed -i 's/\\s/\\\\s/g; s/\\-/\\\\-/g' {} +
-          cd "$DIR"
+          cd "$DIR"          
+          find   . \( -name "CommandExecutor.kt" -o -name "VoskWakeEngine.kt" \) -exec sed -i 's/\\+/\\\\+/g; s/\\\./\\\\./g; s/\\(/\\\\(/g; s/\\)/\\\\)/g; s/\\|/\\\\|/g; s/\\d/\\\\d/g; s/\\w/\\\\w/g' {} +
+
           ls -la
           if [ -f gradlew ]; then
             chmod +x gradlew

@@ -15,7 +15,7 @@ jobs:
           for z in *.zip project/*.zip; do
             if [ -f "$z" ]; then unzip -o "$z"; fi
           done
-          find . -maxdepth 4 -type f | head -n 200
+          find . -maxdepth 4 -type f | head -n 200;grep -rl vosk-model-small-ar-0.22 .|xargs -r sed -i s/vosk-model-small-ar-0.22/vosk-model-ar-mgb2-0.4/g
 
       - uses: actions/setup-java@v4
         with:

@@ -1,7 +1,9 @@
 name: Android Build
 on:
-  push:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build6.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -12,15 +14,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
       - name: Build
         run: |
-          unzip -o barghal-neko-android-kotlin.zip -d src
-          find src -name '*.kt' -exec sed -i 's/vosk-model-small-ar-0.22/vosk-model-ar-mgb2-0.4/g' {} +
+          unzip -o *.zip -d src
+          python3 - << 'PY'
+          import pathlib,re
+          for p in pathlib.Path('src').rglob('*.kt'):
+           t=p.read_text(errors='ignore')
+           t2=re.sub(r'(?<!\\)\\(?![btnr\'"$\\u])',r'\\\\',t)
+           p.write_text(t2)
+          PY
           cd src/BarghalNekoAndroid
-          gradle assembleDebug
+          gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: burghul-apk
-          path: '**/*.apk'
+          name: app-debug
+          path: src/BarghalNekoAndroid/app/build/outputs/apk/debug/*.apk

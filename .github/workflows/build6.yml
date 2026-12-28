@@ -13,7 +13,8 @@ jobs:
           java-version: '17'
       - name: Build
         run: |
-          unzip -o barghal-neko-android-kotlin.zip -d src
+          unzip -o barghal-neko-android-kotlin.zip -d src         
+          find src | head -n 100
           find src -name '*.kt' -exec sed -i 's/vosk-model-small-ar-0.22/vosk-model-ar-mgb2-0.4/g' {} +
           DIR=$(dirname "$(find src -name gradlew | head -n 1)")
           echo "Project: $DIR"
